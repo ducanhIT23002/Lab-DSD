@@ -1,0 +1,1214 @@
+Classic Timing Analyzer report for lab4
+Sat Dec 12 16:38:32 2026
+Quartus II Version 9.0 Build 132 02/25/2009 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Parallel Compilation
+  6. Clock Setup: 'CLOCK_50'
+  7. tsu
+  8. tco
+  9. tpd
+ 10. th
+ 11. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                     ;
++------------------------------+-------+---------------+----------------------------------+---------------------+----------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                      ; From                ; To                   ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+----------------------------------+---------------------+----------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 8.227 ns                         ; SW[16]              ; regfile:rf|rf[4][7]  ; --         ; CLOCK_50 ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 15.714 ns                        ; regfile:rf|rf[1][7] ; HEX1[1]              ; CLOCK_50   ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 19.392 ns                        ; SW[16]              ; HEX4[6]              ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; 0.526 ns                         ; SW[6]               ; regfile:rf|rf[28][6] ; --         ; CLOCK_50 ; 0            ;
+; Clock Setup: 'CLOCK_50'      ; N/A   ; None          ; 266.52 MHz ( period = 3.752 ns ) ; key_pulse:kp|s3     ; regfile:rf|rf[19][7] ; CLOCK_50   ; CLOCK_50 ; 0            ;
+; Total number of failed paths ;       ;               ;                                  ;                     ;                      ;            ;          ; 0            ;
++------------------------------+-------+---------------+----------------------------------+---------------------+----------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP2C35F672C6       ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Minimum Core Junction Temperature                                   ; 0                  ;      ;    ;             ;
+; Maximum Core Junction Temperature                                   ; 85                 ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; On                 ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                          ; Near End           ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; CLOCK_50        ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 14          ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     1 processor            ; 100.0%      ;
+;     2-14 processors        ;   0.0%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'CLOCK_50'                                                                                                                                                                                                                            ;
++-----------------------------------------+-----------------------------------------------------+-----------------+----------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From            ; To                   ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+-----------------+----------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A                                     ; 266.52 MHz ( period = 3.752 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.545 ns                ;
+; N/A                                     ; 266.52 MHz ( period = 3.752 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.545 ns                ;
+; N/A                                     ; 266.52 MHz ( period = 3.752 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.545 ns                ;
+; N/A                                     ; 266.52 MHz ( period = 3.752 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.545 ns                ;
+; N/A                                     ; 266.52 MHz ( period = 3.752 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.545 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 296.91 MHz ( period = 3.368 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[25][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.160 ns                ;
+; N/A                                     ; 300.48 MHz ( period = 3.328 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.114 ns                ;
+; N/A                                     ; 303.12 MHz ( period = 3.299 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.094 ns                ;
+; N/A                                     ; 303.12 MHz ( period = 3.299 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.094 ns                ;
+; N/A                                     ; 304.60 MHz ( period = 3.283 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.076 ns                ;
+; N/A                                     ; 304.60 MHz ( period = 3.283 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.076 ns                ;
+; N/A                                     ; 304.60 MHz ( period = 3.283 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.076 ns                ;
+; N/A                                     ; 304.60 MHz ( period = 3.283 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.076 ns                ;
+; N/A                                     ; 305.44 MHz ( period = 3.274 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.070 ns                ;
+; N/A                                     ; 305.90 MHz ( period = 3.269 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.061 ns                ;
+; N/A                                     ; 305.90 MHz ( period = 3.269 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.061 ns                ;
+; N/A                                     ; 305.90 MHz ( period = 3.269 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.061 ns                ;
+; N/A                                     ; 305.90 MHz ( period = 3.269 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.061 ns                ;
+; N/A                                     ; 305.90 MHz ( period = 3.269 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.061 ns                ;
+; N/A                                     ; 305.90 MHz ( period = 3.269 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.061 ns                ;
+; N/A                                     ; 307.13 MHz ( period = 3.256 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.041 ns                ;
+; N/A                                     ; 307.79 MHz ( period = 3.249 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.037 ns                ;
+; N/A                                     ; 307.79 MHz ( period = 3.249 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.037 ns                ;
+; N/A                                     ; 307.79 MHz ( period = 3.249 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.037 ns                ;
+; N/A                                     ; 307.79 MHz ( period = 3.249 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[21][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 3.037 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.904 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 320.62 MHz ( period = 3.119 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[5][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.913 ns                ;
+; N/A                                     ; 322.16 MHz ( period = 3.104 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[19][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.897 ns                ;
+; N/A                                     ; 322.16 MHz ( period = 3.104 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[19][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.897 ns                ;
+; N/A                                     ; 322.16 MHz ( period = 3.104 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[19][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.897 ns                ;
+; N/A                                     ; 322.16 MHz ( period = 3.104 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[19][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.897 ns                ;
+; N/A                                     ; 322.16 MHz ( period = 3.104 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[19][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.897 ns                ;
+; N/A                                     ; 323.73 MHz ( period = 3.089 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.874 ns                ;
+; N/A                                     ; 327.01 MHz ( period = 3.058 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.846 ns                ;
+; N/A                                     ; 327.01 MHz ( period = 3.058 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.846 ns                ;
+; N/A                                     ; 328.08 MHz ( period = 3.048 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[27][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.841 ns                ;
+; N/A                                     ; 328.08 MHz ( period = 3.048 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[27][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.841 ns                ;
+; N/A                                     ; 329.27 MHz ( period = 3.037 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.818 ns                ;
+; N/A                                     ; 329.27 MHz ( period = 3.037 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.818 ns                ;
+; N/A                                     ; 329.27 MHz ( period = 3.037 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.818 ns                ;
+; N/A                                     ; 329.27 MHz ( period = 3.037 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.818 ns                ;
+; N/A                                     ; 330.25 MHz ( period = 3.028 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.809 ns                ;
+; N/A                                     ; 330.25 MHz ( period = 3.028 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.809 ns                ;
+; N/A                                     ; 330.25 MHz ( period = 3.028 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.809 ns                ;
+; N/A                                     ; 330.25 MHz ( period = 3.028 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[30][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.809 ns                ;
+; N/A                                     ; 330.47 MHz ( period = 3.026 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.819 ns                ;
+; N/A                                     ; 330.47 MHz ( period = 3.026 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.819 ns                ;
+; N/A                                     ; 330.58 MHz ( period = 3.025 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.805 ns                ;
+; N/A                                     ; 330.80 MHz ( period = 3.023 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[10][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.813 ns                ;
+; N/A                                     ; 330.80 MHz ( period = 3.023 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[10][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.813 ns                ;
+; N/A                                     ; 330.80 MHz ( period = 3.023 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[10][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.813 ns                ;
+; N/A                                     ; 330.80 MHz ( period = 3.023 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[10][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.813 ns                ;
+; N/A                                     ; 330.80 MHz ( period = 3.023 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[10][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.813 ns                ;
+; N/A                                     ; 330.80 MHz ( period = 3.023 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[10][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.813 ns                ;
+; N/A                                     ; 330.80 MHz ( period = 3.023 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[10][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.813 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 330.91 MHz ( period = 3.022 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[2][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.812 ns                ;
+; N/A                                     ; 331.79 MHz ( period = 3.014 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[23][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.795 ns                ;
+; N/A                                     ; 332.23 MHz ( period = 3.010 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.791 ns                ;
+; N/A                                     ; 332.23 MHz ( period = 3.010 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.791 ns                ;
+; N/A                                     ; 332.23 MHz ( period = 3.010 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.791 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.788 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.788 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[13][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.792 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.788 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.788 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[13][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.792 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.786 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.788 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[13][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.792 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.786 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.788 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.786 ns                ;
+; N/A                                     ; 333.78 MHz ( period = 2.996 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[13][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.792 ns                ;
+; N/A                                     ; 335.46 MHz ( period = 2.981 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.773 ns                ;
+; N/A                                     ; 335.46 MHz ( period = 2.981 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.773 ns                ;
+; N/A                                     ; 335.46 MHz ( period = 2.981 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.773 ns                ;
+; N/A                                     ; 335.46 MHz ( period = 2.981 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.773 ns                ;
+; N/A                                     ; 335.46 MHz ( period = 2.981 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.773 ns                ;
+; N/A                                     ; 335.46 MHz ( period = 2.981 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.773 ns                ;
+; N/A                                     ; 335.46 MHz ( period = 2.981 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[31][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.773 ns                ;
+; N/A                                     ; 339.56 MHz ( period = 2.945 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[17][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.742 ns                ;
+; N/A                                     ; 341.65 MHz ( period = 2.927 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[13][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.722 ns                ;
+; N/A                                     ; 341.65 MHz ( period = 2.927 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[13][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.722 ns                ;
+; N/A                                     ; 343.76 MHz ( period = 2.909 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.704 ns                ;
+; N/A                                     ; 343.76 MHz ( period = 2.909 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.704 ns                ;
+; N/A                                     ; 344.83 MHz ( period = 2.900 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[28][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.693 ns                ;
+; N/A                                     ; 345.90 MHz ( period = 2.891 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.685 ns                ;
+; N/A                                     ; 345.90 MHz ( period = 2.891 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.685 ns                ;
+; N/A                                     ; 345.90 MHz ( period = 2.891 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.685 ns                ;
+; N/A                                     ; 345.90 MHz ( period = 2.891 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.685 ns                ;
+; N/A                                     ; 345.90 MHz ( period = 2.891 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.685 ns                ;
+; N/A                                     ; 345.90 MHz ( period = 2.891 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[7][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.685 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 347.71 MHz ( period = 2.876 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[9][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.672 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.65 MHz ( period = 2.860 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[0][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.649 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[13][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.655 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[13][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.655 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[13][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.655 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[13][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.655 ns                ;
+; N/A                                     ; 349.77 MHz ( period = 2.859 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[25][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.651 ns                ;
+; N/A                                     ; 351.62 MHz ( period = 2.844 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.636 ns                ;
+; N/A                                     ; 351.62 MHz ( period = 2.844 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.636 ns                ;
+; N/A                                     ; 351.62 MHz ( period = 2.844 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.636 ns                ;
+; N/A                                     ; 351.62 MHz ( period = 2.844 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.636 ns                ;
+; N/A                                     ; 351.62 MHz ( period = 2.844 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.636 ns                ;
+; N/A                                     ; 351.62 MHz ( period = 2.844 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.636 ns                ;
+; N/A                                     ; 351.62 MHz ( period = 2.844 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[31][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.636 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 351.74 MHz ( period = 2.843 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[0][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.632 ns                ;
+; N/A                                     ; 354.61 MHz ( period = 2.820 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[26][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.613 ns                ;
+; N/A                                     ; 357.02 MHz ( period = 2.801 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[27][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.593 ns                ;
+; N/A                                     ; 357.02 MHz ( period = 2.801 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[27][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.593 ns                ;
+; N/A                                     ; 357.02 MHz ( period = 2.801 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[27][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.593 ns                ;
+; N/A                                     ; 357.02 MHz ( period = 2.801 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[27][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.593 ns                ;
+; N/A                                     ; 357.02 MHz ( period = 2.801 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[27][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.593 ns                ;
+; N/A                                     ; 357.53 MHz ( period = 2.797 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.589 ns                ;
+; N/A                                     ; 357.53 MHz ( period = 2.797 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.589 ns                ;
+; N/A                                     ; 357.53 MHz ( period = 2.797 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.589 ns                ;
+; N/A                                     ; 357.53 MHz ( period = 2.797 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.589 ns                ;
+; N/A                                     ; 357.53 MHz ( period = 2.797 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[29][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.589 ns                ;
+; N/A                                     ; 358.42 MHz ( period = 2.790 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[19][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.571 ns                ;
+; N/A                                     ; 358.42 MHz ( period = 2.790 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[13][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.585 ns                ;
+; N/A                                     ; 358.42 MHz ( period = 2.790 ns )                    ; key_pulse:kp|s2 ; regfile:rf|rf[13][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.585 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][0] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][1] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][2] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][3] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 359.20 MHz ( period = 2.784 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[15][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.578 ns                ;
+; N/A                                     ; 360.88 MHz ( period = 2.771 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[16][4] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.560 ns                ;
+; N/A                                     ; 360.88 MHz ( period = 2.771 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[16][6] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.560 ns                ;
+; N/A                                     ; 361.14 MHz ( period = 2.769 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[4][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.558 ns                ;
+; N/A                                     ; 361.14 MHz ( period = 2.769 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[4][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.558 ns                ;
+; N/A                                     ; 361.14 MHz ( period = 2.769 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[4][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.558 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[16][5] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.558 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][5]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[16][7] ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.558 ns                ;
+; N/A                                     ; 361.27 MHz ( period = 2.768 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[8][7]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.557 ns                ;
+; N/A                                     ; 361.79 MHz ( period = 2.764 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][0]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.559 ns                ;
+; N/A                                     ; 361.79 MHz ( period = 2.764 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][1]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.559 ns                ;
+; N/A                                     ; 361.79 MHz ( period = 2.764 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][2]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.559 ns                ;
+; N/A                                     ; 361.79 MHz ( period = 2.764 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][3]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.559 ns                ;
+; N/A                                     ; 361.79 MHz ( period = 2.764 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][4]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.559 ns                ;
+; N/A                                     ; 361.79 MHz ( period = 2.764 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[1][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.559 ns                ;
+; N/A                                     ; 362.71 MHz ( period = 2.757 ns )                    ; key_pulse:kp|s3 ; regfile:rf|rf[3][6]  ; CLOCK_50   ; CLOCK_50 ; None                        ; None                      ; 2.552 ns                ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;                 ;                      ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+-----------------+----------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; tsu                                                                                                                                                   ;
++-----------------------------------------+-----------------------------------------------------+------------+--------+----------------------+----------+
+; Slack                                   ; Required tsu                                        ; Actual tsu ; From   ; To                   ; To Clock ;
++-----------------------------------------+-----------------------------------------------------+------------+--------+----------------------+----------+
+; N/A                                     ; None                                                ; 8.227 ns   ; SW[16] ; regfile:rf|rf[4][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.227 ns   ; SW[16] ; regfile:rf|rf[4][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.227 ns   ; SW[16] ; regfile:rf|rf[4][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.164 ns   ; SW[15] ; regfile:rf|rf[21][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.164 ns   ; SW[15] ; regfile:rf|rf[21][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.164 ns   ; SW[15] ; regfile:rf|rf[21][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.164 ns   ; SW[15] ; regfile:rf|rf[21][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.153 ns   ; SW[13] ; regfile:rf|rf[21][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.153 ns   ; SW[13] ; regfile:rf|rf[21][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.153 ns   ; SW[13] ; regfile:rf|rf[21][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.153 ns   ; SW[13] ; regfile:rf|rf[21][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.130 ns   ; SW[15] ; regfile:rf|rf[21][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.130 ns   ; SW[15] ; regfile:rf|rf[21][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.130 ns   ; SW[15] ; regfile:rf|rf[21][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.130 ns   ; SW[15] ; regfile:rf|rf[21][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.122 ns   ; SW[14] ; regfile:rf|rf[21][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.122 ns   ; SW[14] ; regfile:rf|rf[21][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.122 ns   ; SW[14] ; regfile:rf|rf[21][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.122 ns   ; SW[14] ; regfile:rf|rf[21][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.119 ns   ; SW[13] ; regfile:rf|rf[21][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.119 ns   ; SW[13] ; regfile:rf|rf[21][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.119 ns   ; SW[13] ; regfile:rf|rf[21][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.119 ns   ; SW[13] ; regfile:rf|rf[21][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.088 ns   ; SW[14] ; regfile:rf|rf[21][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.088 ns   ; SW[14] ; regfile:rf|rf[21][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.088 ns   ; SW[14] ; regfile:rf|rf[21][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.088 ns   ; SW[14] ; regfile:rf|rf[21][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.050 ns   ; SW[16] ; regfile:rf|rf[19][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.050 ns   ; SW[16] ; regfile:rf|rf[19][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.050 ns   ; SW[16] ; regfile:rf|rf[19][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.050 ns   ; SW[16] ; regfile:rf|rf[19][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.050 ns   ; SW[16] ; regfile:rf|rf[19][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.012 ns   ; SW[15] ; regfile:rf|rf[4][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.012 ns   ; SW[15] ; regfile:rf|rf[4][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 8.012 ns   ; SW[15] ; regfile:rf|rf[4][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.910 ns   ; SW[14] ; regfile:rf|rf[4][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.910 ns   ; SW[14] ; regfile:rf|rf[4][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.910 ns   ; SW[14] ; regfile:rf|rf[4][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.895 ns   ; SW[16] ; regfile:rf|rf[29][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.835 ns   ; SW[15] ; regfile:rf|rf[19][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.835 ns   ; SW[15] ; regfile:rf|rf[19][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.835 ns   ; SW[15] ; regfile:rf|rf[19][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.835 ns   ; SW[15] ; regfile:rf|rf[19][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.835 ns   ; SW[15] ; regfile:rf|rf[19][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.778 ns   ; SW[14] ; regfile:rf|rf[19][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.778 ns   ; SW[14] ; regfile:rf|rf[19][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.778 ns   ; SW[14] ; regfile:rf|rf[19][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.778 ns   ; SW[14] ; regfile:rf|rf[19][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.778 ns   ; SW[14] ; regfile:rf|rf[19][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.739 ns   ; SW[16] ; regfile:rf|rf[13][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.739 ns   ; SW[16] ; regfile:rf|rf[13][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.739 ns   ; SW[16] ; regfile:rf|rf[13][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.739 ns   ; SW[16] ; regfile:rf|rf[13][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.701 ns   ; SW[16] ; regfile:rf|rf[31][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.686 ns   ; SW[13] ; regfile:rf|rf[23][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.686 ns   ; SW[13] ; regfile:rf|rf[23][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.686 ns   ; SW[13] ; regfile:rf|rf[23][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.686 ns   ; SW[13] ; regfile:rf|rf[23][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.686 ns   ; SW[13] ; regfile:rf|rf[23][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.686 ns   ; SW[13] ; regfile:rf|rf[23][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.680 ns   ; SW[15] ; regfile:rf|rf[29][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.670 ns   ; SW[16] ; regfile:rf|rf[13][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.670 ns   ; SW[16] ; regfile:rf|rf[13][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.593 ns   ; SW[16] ; regfile:rf|rf[29][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.593 ns   ; SW[16] ; regfile:rf|rf[29][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.578 ns   ; SW[16] ; regfile:rf|rf[30][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.578 ns   ; SW[16] ; regfile:rf|rf[30][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.578 ns   ; SW[16] ; regfile:rf|rf[30][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.578 ns   ; SW[16] ; regfile:rf|rf[30][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.574 ns   ; SW[16] ; regfile:rf|rf[21][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.574 ns   ; SW[16] ; regfile:rf|rf[21][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.574 ns   ; SW[16] ; regfile:rf|rf[21][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.574 ns   ; SW[16] ; regfile:rf|rf[21][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.569 ns   ; SW[16] ; regfile:rf|rf[30][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.569 ns   ; SW[16] ; regfile:rf|rf[30][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.569 ns   ; SW[16] ; regfile:rf|rf[30][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.569 ns   ; SW[16] ; regfile:rf|rf[30][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.564 ns   ; SW[14] ; regfile:rf|rf[29][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.561 ns   ; SW[15] ; regfile:rf|rf[23][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.561 ns   ; SW[15] ; regfile:rf|rf[23][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.561 ns   ; SW[15] ; regfile:rf|rf[23][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.561 ns   ; SW[15] ; regfile:rf|rf[23][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.561 ns   ; SW[15] ; regfile:rf|rf[23][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.561 ns   ; SW[15] ; regfile:rf|rf[23][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.540 ns   ; SW[16] ; regfile:rf|rf[21][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.540 ns   ; SW[16] ; regfile:rf|rf[21][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.540 ns   ; SW[16] ; regfile:rf|rf[21][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.540 ns   ; SW[16] ; regfile:rf|rf[21][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.531 ns   ; SW[13] ; regfile:rf|rf[4][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.531 ns   ; SW[13] ; regfile:rf|rf[4][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.531 ns   ; SW[13] ; regfile:rf|rf[4][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.524 ns   ; SW[15] ; regfile:rf|rf[13][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.524 ns   ; SW[15] ; regfile:rf|rf[13][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.524 ns   ; SW[15] ; regfile:rf|rf[13][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.524 ns   ; SW[15] ; regfile:rf|rf[13][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.513 ns   ; SW[16] ; regfile:rf|rf[4][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.513 ns   ; SW[16] ; regfile:rf|rf[4][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.513 ns   ; SW[16] ; regfile:rf|rf[4][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.513 ns   ; SW[16] ; regfile:rf|rf[4][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.513 ns   ; SW[16] ; regfile:rf|rf[4][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.506 ns   ; SW[13] ; regfile:rf|rf[23][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.501 ns   ; SW[15] ; regfile:rf|rf[31][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.477 ns   ; SW[16] ; regfile:rf|rf[25][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.455 ns   ; SW[15] ; regfile:rf|rf[13][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.455 ns   ; SW[15] ; regfile:rf|rf[13][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.437 ns   ; SW[16] ; regfile:rf|rf[24][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.431 ns   ; SW[13] ; regfile:rf|rf[23][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.426 ns   ; SW[16] ; regfile:rf|rf[31][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.426 ns   ; SW[16] ; regfile:rf|rf[31][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.426 ns   ; SW[16] ; regfile:rf|rf[31][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.426 ns   ; SW[16] ; regfile:rf|rf[31][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.426 ns   ; SW[16] ; regfile:rf|rf[31][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.426 ns   ; SW[16] ; regfile:rf|rf[31][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.426 ns   ; SW[16] ; regfile:rf|rf[31][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.416 ns   ; SW[14] ; regfile:rf|rf[23][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.416 ns   ; SW[14] ; regfile:rf|rf[23][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.416 ns   ; SW[14] ; regfile:rf|rf[23][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.416 ns   ; SW[14] ; regfile:rf|rf[23][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.416 ns   ; SW[14] ; regfile:rf|rf[23][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.416 ns   ; SW[14] ; regfile:rf|rf[23][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.413 ns   ; SW[13] ; regfile:rf|rf[17][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.408 ns   ; SW[14] ; regfile:rf|rf[13][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.408 ns   ; SW[14] ; regfile:rf|rf[13][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.408 ns   ; SW[14] ; regfile:rf|rf[13][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.408 ns   ; SW[14] ; regfile:rf|rf[13][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.398 ns   ; SW[16] ; regfile:rf|rf[28][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.397 ns   ; SW[14] ; regfile:rf|rf[31][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.384 ns   ; SW[14] ; regfile:rf|rf[17][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.381 ns   ; SW[15] ; regfile:rf|rf[23][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.380 ns   ; SW[15] ; regfile:rf|rf[17][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.378 ns   ; SW[15] ; regfile:rf|rf[29][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.378 ns   ; SW[15] ; regfile:rf|rf[29][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.377 ns   ; SW[16] ; regfile:rf|rf[22][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.364 ns   ; SW[16] ; regfile:rf|rf[29][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.364 ns   ; SW[16] ; regfile:rf|rf[29][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.364 ns   ; SW[16] ; regfile:rf|rf[29][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.364 ns   ; SW[16] ; regfile:rf|rf[29][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.364 ns   ; SW[16] ; regfile:rf|rf[29][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[15] ; regfile:rf|rf[30][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[15] ; regfile:rf|rf[30][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[15] ; regfile:rf|rf[30][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[15] ; regfile:rf|rf[30][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[16] ; regfile:rf|rf[10][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[16] ; regfile:rf|rf[10][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[16] ; regfile:rf|rf[10][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[16] ; regfile:rf|rf[10][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[16] ; regfile:rf|rf[10][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[16] ; regfile:rf|rf[10][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.360 ns   ; SW[16] ; regfile:rf|rf[10][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.356 ns   ; SW[16] ; regfile:rf|rf[19][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.356 ns   ; SW[16] ; regfile:rf|rf[19][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.355 ns   ; SW[13] ; regfile:rf|rf[19][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.355 ns   ; SW[13] ; regfile:rf|rf[19][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.355 ns   ; SW[13] ; regfile:rf|rf[19][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.355 ns   ; SW[13] ; regfile:rf|rf[19][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.355 ns   ; SW[13] ; regfile:rf|rf[19][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.351 ns   ; SW[15] ; regfile:rf|rf[30][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.351 ns   ; SW[15] ; regfile:rf|rf[30][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.351 ns   ; SW[15] ; regfile:rf|rf[30][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.351 ns   ; SW[15] ; regfile:rf|rf[30][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.339 ns   ; SW[14] ; regfile:rf|rf[13][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.339 ns   ; SW[14] ; regfile:rf|rf[13][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.306 ns   ; SW[15] ; regfile:rf|rf[23][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.298 ns   ; SW[15] ; regfile:rf|rf[4][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.298 ns   ; SW[15] ; regfile:rf|rf[4][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.298 ns   ; SW[15] ; regfile:rf|rf[4][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.298 ns   ; SW[15] ; regfile:rf|rf[4][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.298 ns   ; SW[15] ; regfile:rf|rf[4][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.271 ns   ; SW[14] ; regfile:rf|rf[30][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.271 ns   ; SW[14] ; regfile:rf|rf[30][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.271 ns   ; SW[14] ; regfile:rf|rf[30][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.271 ns   ; SW[14] ; regfile:rf|rf[30][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.262 ns   ; SW[14] ; regfile:rf|rf[30][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.262 ns   ; SW[14] ; regfile:rf|rf[30][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.262 ns   ; SW[14] ; regfile:rf|rf[30][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.262 ns   ; SW[14] ; regfile:rf|rf[30][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.262 ns   ; SW[14] ; regfile:rf|rf[29][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.262 ns   ; SW[14] ; regfile:rf|rf[29][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.245 ns   ; SW[16] ; regfile:rf|rf[13][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.245 ns   ; SW[16] ; regfile:rf|rf[13][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.244 ns   ; SW[16] ; regfile:rf|rf[23][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.244 ns   ; SW[16] ; regfile:rf|rf[23][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.244 ns   ; SW[16] ; regfile:rf|rf[23][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.244 ns   ; SW[16] ; regfile:rf|rf[23][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.244 ns   ; SW[16] ; regfile:rf|rf[23][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.244 ns   ; SW[16] ; regfile:rf|rf[23][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.243 ns   ; SW[15] ; regfile:rf|rf[25][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.243 ns   ; SW[15] ; regfile:rf|rf[25][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.243 ns   ; SW[15] ; regfile:rf|rf[25][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.243 ns   ; SW[15] ; regfile:rf|rf[25][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.243 ns   ; SW[15] ; regfile:rf|rf[25][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.243 ns   ; SW[15] ; regfile:rf|rf[25][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 7.243 ns   ; SW[15] ; regfile:rf|rf[25][6] ; CLOCK_50 ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;            ;        ;                      ;          ;
++-----------------------------------------+-----------------------------------------------------+------------+--------+----------------------+----------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; tco                                                                                                                                                      ;
++-----------------------------------------+-----------------------------------------------------+------------+----------------------+---------+------------+
+; Slack                                   ; Required tco                                        ; Actual tco ; From                 ; To      ; From Clock ;
++-----------------------------------------+-----------------------------------------------------+------------+----------------------+---------+------------+
+; N/A                                     ; None                                                ; 15.714 ns  ; regfile:rf|rf[1][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.566 ns  ; regfile:rf|rf[1][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.530 ns  ; regfile:rf|rf[1][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.519 ns  ; regfile:rf|rf[1][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.314 ns  ; regfile:rf|rf[5][2]  ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.300 ns  ; regfile:rf|rf[5][2]  ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.290 ns  ; regfile:rf|rf[1][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.286 ns  ; regfile:rf|rf[5][2]  ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.282 ns  ; regfile:rf|rf[9][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.271 ns  ; regfile:rf|rf[1][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.236 ns  ; regfile:rf|rf[13][3] ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.221 ns  ; regfile:rf|rf[13][3] ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.202 ns  ; regfile:rf|rf[1][7]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.175 ns  ; regfile:rf|rf[13][3] ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.160 ns  ; regfile:rf|rf[7][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.154 ns  ; regfile:rf|rf[0][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.134 ns  ; regfile:rf|rf[9][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.098 ns  ; regfile:rf|rf[9][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.087 ns  ; regfile:rf|rf[9][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.064 ns  ; regfile:rf|rf[7][5]  ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.048 ns  ; regfile:rf|rf[7][5]  ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.037 ns  ; regfile:rf|rf[7][5]  ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.022 ns  ; regfile:rf|rf[7][5]  ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.012 ns  ; regfile:rf|rf[7][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 15.006 ns  ; regfile:rf|rf[0][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.983 ns  ; regfile:rf|rf[5][2]  ; HEX4[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.976 ns  ; regfile:rf|rf[7][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.970 ns  ; regfile:rf|rf[0][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.965 ns  ; regfile:rf|rf[7][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.959 ns  ; regfile:rf|rf[0][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.946 ns  ; regfile:rf|rf[1][1]  ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.932 ns  ; regfile:rf|rf[1][1]  ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.918 ns  ; regfile:rf|rf[1][1]  ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.900 ns  ; regfile:rf|rf[9][5]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.899 ns  ; regfile:rf|rf[13][3] ; HEX4[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.876 ns  ; regfile:rf|rf[7][2]  ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.871 ns  ; regfile:rf|rf[4][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.862 ns  ; regfile:rf|rf[7][2]  ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.858 ns  ; regfile:rf|rf[9][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.851 ns  ; regfile:rf|rf[5][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.848 ns  ; regfile:rf|rf[7][2]  ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.839 ns  ; regfile:rf|rf[9][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.770 ns  ; regfile:rf|rf[9][7]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.765 ns  ; regfile:rf|rf[5][2]  ; HEX4[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.758 ns  ; regfile:rf|rf[9][5]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.746 ns  ; regfile:rf|rf[11][6] ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.742 ns  ; regfile:rf|rf[11][6] ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.736 ns  ; regfile:rf|rf[7][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.730 ns  ; regfile:rf|rf[7][5]  ; HEX5[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.730 ns  ; regfile:rf|rf[0][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.729 ns  ; regfile:rf|rf[11][6] ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.729 ns  ; regfile:rf|rf[11][6] ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.723 ns  ; regfile:rf|rf[4][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.721 ns  ; regfile:rf|rf[9][5]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.717 ns  ; regfile:rf|rf[7][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.711 ns  ; regfile:rf|rf[0][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.707 ns  ; regfile:rf|rf[2][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.706 ns  ; regfile:rf|rf[9][5]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.703 ns  ; regfile:rf|rf[5][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.687 ns  ; regfile:rf|rf[4][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.676 ns  ; regfile:rf|rf[4][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.675 ns  ; regfile:rf|rf[13][3] ; HEX4[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.667 ns  ; regfile:rf|rf[5][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.656 ns  ; regfile:rf|rf[5][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.648 ns  ; regfile:rf|rf[7][7]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.642 ns  ; regfile:rf|rf[0][7]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.615 ns  ; regfile:rf|rf[1][1]  ; HEX4[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.596 ns  ; regfile:rf|rf[1][5]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.578 ns  ; regfile:rf|rf[8][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.567 ns  ; regfile:rf|rf[4][6]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.559 ns  ; regfile:rf|rf[2][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.553 ns  ; regfile:rf|rf[3][1]  ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.545 ns  ; regfile:rf|rf[7][2]  ; HEX4[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.541 ns  ; regfile:rf|rf[7][5]  ; HEX5[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.539 ns  ; regfile:rf|rf[3][1]  ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.525 ns  ; regfile:rf|rf[3][1]  ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.523 ns  ; regfile:rf|rf[2][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.513 ns  ; regfile:rf|rf[11][1] ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.512 ns  ; regfile:rf|rf[2][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.499 ns  ; regfile:rf|rf[11][1] ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.485 ns  ; regfile:rf|rf[11][1] ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.482 ns  ; regfile:rf|rf[9][5]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.461 ns  ; regfile:rf|rf[20][6] ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.457 ns  ; regfile:rf|rf[20][6] ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.457 ns  ; regfile:rf|rf[9][5]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.454 ns  ; regfile:rf|rf[1][5]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.447 ns  ; regfile:rf|rf[4][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.446 ns  ; regfile:rf|rf[1][1]  ; HEX4[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.444 ns  ; regfile:rf|rf[20][6] ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.444 ns  ; regfile:rf|rf[20][6] ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.430 ns  ; regfile:rf|rf[8][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.428 ns  ; regfile:rf|rf[4][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.427 ns  ; regfile:rf|rf[5][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.426 ns  ; regfile:rf|rf[4][6]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.425 ns  ; regfile:rf|rf[13][7] ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.422 ns  ; regfile:rf|rf[11][6] ; HEX5[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.417 ns  ; regfile:rf|rf[1][5]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.416 ns  ; regfile:rf|rf[9][5]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.408 ns  ; regfile:rf|rf[5][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.402 ns  ; regfile:rf|rf[1][5]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.396 ns  ; regfile:rf|rf[0][6]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.394 ns  ; regfile:rf|rf[8][7]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.390 ns  ; regfile:rf|rf[4][6]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.383 ns  ; regfile:rf|rf[8][7]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.359 ns  ; regfile:rf|rf[4][7]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.354 ns  ; regfile:rf|rf[15][7] ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.353 ns  ; regfile:rf|rf[4][6]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.351 ns  ; regfile:rf|rf[9][3]  ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.342 ns  ; regfile:rf|rf[7][7]  ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.339 ns  ; regfile:rf|rf[5][7]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.336 ns  ; regfile:rf|rf[9][3]  ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.328 ns  ; regfile:rf|rf[7][7]  ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.327 ns  ; regfile:rf|rf[7][2]  ; HEX4[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.326 ns  ; regfile:rf|rf[3][4]  ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.319 ns  ; regfile:rf|rf[3][4]  ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.310 ns  ; regfile:rf|rf[3][4]  ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.310 ns  ; regfile:rf|rf[13][5] ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.308 ns  ; regfile:rf|rf[3][4]  ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.308 ns  ; regfile:rf|rf[13][0] ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.308 ns  ; regfile:rf|rf[5][2]  ; HEX4[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.303 ns  ; regfile:rf|rf[15][5] ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.301 ns  ; regfile:rf|rf[1][5]  ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.300 ns  ; regfile:rf|rf[0][1]  ; HEX0[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.294 ns  ; regfile:rf|rf[13][0] ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.291 ns  ; regfile:rf|rf[7][7]  ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.290 ns  ; regfile:rf|rf[9][3]  ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.285 ns  ; regfile:rf|rf[1][5]  ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.283 ns  ; regfile:rf|rf[2][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.282 ns  ; regfile:rf|rf[16][6] ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.282 ns  ; regfile:rf|rf[7][7]  ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.280 ns  ; regfile:rf|rf[13][0] ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.278 ns  ; regfile:rf|rf[16][6] ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.278 ns  ; regfile:rf|rf[0][1]  ; HEX0[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.277 ns  ; regfile:rf|rf[13][7] ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.274 ns  ; regfile:rf|rf[1][5]  ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.274 ns  ; regfile:rf|rf[11][6] ; HEX5[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.268 ns  ; regfile:rf|rf[7][5]  ; HEX5[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.265 ns  ; regfile:rf|rf[16][6] ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.265 ns  ; regfile:rf|rf[16][6] ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.264 ns  ; regfile:rf|rf[2][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.260 ns  ; regfile:rf|rf[0][1]  ; HEX0[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.259 ns  ; regfile:rf|rf[1][5]  ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.255 ns  ; regfile:rf|rf[0][6]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.254 ns  ; regfile:rf|rf[3][7]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.253 ns  ; regfile:rf|rf[0][1]  ; HEX0[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.250 ns  ; regfile:rf|rf[4][5]  ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.248 ns  ; regfile:rf|rf[22][0] ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.246 ns  ; regfile:rf|rf[13][3] ; HEX4[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.241 ns  ; regfile:rf|rf[13][7] ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.234 ns  ; regfile:rf|rf[22][0] ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.230 ns  ; regfile:rf|rf[13][7] ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.222 ns  ; regfile:rf|rf[15][5] ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.222 ns  ; regfile:rf|rf[3][1]  ; HEX4[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.220 ns  ; regfile:rf|rf[22][0] ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.219 ns  ; regfile:rf|rf[0][6]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.206 ns  ; regfile:rf|rf[15][5] ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.206 ns  ; regfile:rf|rf[15][7] ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.195 ns  ; regfile:rf|rf[15][5] ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.195 ns  ; regfile:rf|rf[2][7]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.182 ns  ; regfile:rf|rf[11][1] ; HEX4[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.182 ns  ; regfile:rf|rf[0][6]  ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.180 ns  ; regfile:rf|rf[15][5] ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.178 ns  ; regfile:rf|rf[1][5]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.173 ns  ; regfile:rf|rf[3][6]  ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.170 ns  ; regfile:rf|rf[15][7] ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.169 ns  ; regfile:rf|rf[3][6]  ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.168 ns  ; regfile:rf|rf[0][5]  ; HEX5[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.168 ns  ; regfile:rf|rf[13][5] ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.161 ns  ; regfile:rf|rf[15][5] ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.159 ns  ; regfile:rf|rf[15][7] ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.156 ns  ; regfile:rf|rf[3][6]  ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.156 ns  ; regfile:rf|rf[3][6]  ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.154 ns  ; regfile:rf|rf[8][7]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.153 ns  ; regfile:rf|rf[1][5]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.152 ns  ; regfile:rf|rf[0][5]  ; HEX5[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.141 ns  ; regfile:rf|rf[0][5]  ; HEX5[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.141 ns  ; regfile:rf|rf[17][7] ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.137 ns  ; regfile:rf|rf[20][6] ; HEX5[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.135 ns  ; regfile:rf|rf[8][7]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.132 ns  ; regfile:rf|rf[5][1]  ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.131 ns  ; regfile:rf|rf[13][5] ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.127 ns  ; regfile:rf|rf[4][6]  ; HEX1[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.126 ns  ; regfile:rf|rf[0][5]  ; HEX5[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.124 ns  ; regfile:rf|rf[15][5] ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.120 ns  ; regfile:rf|rf[4][6]  ; HEX1[2] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.118 ns  ; regfile:rf|rf[5][1]  ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.117 ns  ; regfile:rf|rf[3][4]  ; HEX5[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.116 ns  ; regfile:rf|rf[13][5] ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.112 ns  ; regfile:rf|rf[1][5]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.109 ns  ; regfile:rf|rf[15][5] ; HEX1[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.108 ns  ; regfile:rf|rf[4][5]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.106 ns  ; regfile:rf|rf[3][7]  ; HEX1[0] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.104 ns  ; regfile:rf|rf[5][1]  ; HEX4[5] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.087 ns  ; regfile:rf|rf[11][2] ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.078 ns  ; regfile:rf|rf[4][6]  ; HEX1[3] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.078 ns  ; regfile:rf|rf[10][7] ; HEX1[1] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.075 ns  ; regfile:rf|rf[0][2]  ; HEX4[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.073 ns  ; regfile:rf|rf[11][2] ; HEX4[4] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.071 ns  ; regfile:rf|rf[4][5]  ; HEX1[6] ; CLOCK_50   ;
+; N/A                                     ; None                                                ; 14.070 ns  ; regfile:rf|rf[3][7]  ; HEX1[6] ; CLOCK_50   ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;            ;                      ;         ;            ;
++-----------------------------------------+-----------------------------------------------------+------------+----------------------+---------+------------+
+
+
++-----------------------------------------------------------------+
+; tpd                                                             ;
++-------+-------------------+-----------------+--------+----------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From   ; To       ;
++-------+-------------------+-----------------+--------+----------+
+; N/A   ; None              ; 19.392 ns       ; SW[16] ; HEX4[6]  ;
+; N/A   ; None              ; 19.378 ns       ; SW[16] ; HEX4[4]  ;
+; N/A   ; None              ; 19.364 ns       ; SW[16] ; HEX4[5]  ;
+; N/A   ; None              ; 19.061 ns       ; SW[16] ; HEX4[3]  ;
+; N/A   ; None              ; 18.876 ns       ; SW[14] ; HEX4[6]  ;
+; N/A   ; None              ; 18.862 ns       ; SW[14] ; HEX4[4]  ;
+; N/A   ; None              ; 18.848 ns       ; SW[14] ; HEX4[5]  ;
+; N/A   ; None              ; 18.843 ns       ; SW[16] ; HEX4[2]  ;
+; N/A   ; None              ; 18.545 ns       ; SW[14] ; HEX4[3]  ;
+; N/A   ; None              ; 18.386 ns       ; SW[16] ; HEX4[0]  ;
+; N/A   ; None              ; 18.366 ns       ; SW[17] ; HEX5[6]  ;
+; N/A   ; None              ; 18.350 ns       ; SW[17] ; HEX5[3]  ;
+; N/A   ; None              ; 18.339 ns       ; SW[17] ; HEX5[5]  ;
+; N/A   ; None              ; 18.327 ns       ; SW[14] ; HEX4[2]  ;
+; N/A   ; None              ; 18.324 ns       ; SW[17] ; HEX5[4]  ;
+; N/A   ; None              ; 18.271 ns       ; SW[16] ; HEX5[6]  ;
+; N/A   ; None              ; 18.255 ns       ; SW[16] ; HEX5[3]  ;
+; N/A   ; None              ; 18.244 ns       ; SW[16] ; HEX5[5]  ;
+; N/A   ; None              ; 18.229 ns       ; SW[16] ; HEX5[4]  ;
+; N/A   ; None              ; 18.108 ns       ; SW[15] ; HEX4[6]  ;
+; N/A   ; None              ; 18.093 ns       ; SW[15] ; HEX4[4]  ;
+; N/A   ; None              ; 18.047 ns       ; SW[15] ; HEX4[5]  ;
+; N/A   ; None              ; 18.032 ns       ; SW[17] ; HEX5[2]  ;
+; N/A   ; None              ; 17.973 ns       ; SW[16] ; HEX4[1]  ;
+; N/A   ; None              ; 17.937 ns       ; SW[16] ; HEX5[2]  ;
+; N/A   ; None              ; 17.870 ns       ; SW[14] ; HEX4[0]  ;
+; N/A   ; None              ; 17.843 ns       ; SW[17] ; HEX5[0]  ;
+; N/A   ; None              ; 17.771 ns       ; SW[15] ; HEX4[3]  ;
+; N/A   ; None              ; 17.748 ns       ; SW[16] ; HEX5[0]  ;
+; N/A   ; None              ; 17.570 ns       ; SW[17] ; HEX5[1]  ;
+; N/A   ; None              ; 17.547 ns       ; SW[15] ; HEX4[2]  ;
+; N/A   ; None              ; 17.475 ns       ; SW[16] ; HEX5[1]  ;
+; N/A   ; None              ; 17.457 ns       ; SW[14] ; HEX4[1]  ;
+; N/A   ; None              ; 17.244 ns       ; SW[15] ; HEX5[6]  ;
+; N/A   ; None              ; 17.240 ns       ; SW[15] ; HEX5[3]  ;
+; N/A   ; None              ; 17.227 ns       ; SW[15] ; HEX5[5]  ;
+; N/A   ; None              ; 17.227 ns       ; SW[15] ; HEX5[4]  ;
+; N/A   ; None              ; 17.199 ns       ; SW[14] ; HEX5[6]  ;
+; N/A   ; None              ; 17.185 ns       ; SW[14] ; HEX5[3]  ;
+; N/A   ; None              ; 17.148 ns       ; SW[14] ; HEX5[4]  ;
+; N/A   ; None              ; 17.139 ns       ; SW[14] ; HEX5[5]  ;
+; N/A   ; None              ; 17.118 ns       ; SW[15] ; HEX4[0]  ;
+; N/A   ; None              ; 16.920 ns       ; SW[15] ; HEX5[2]  ;
+; N/A   ; None              ; 16.863 ns       ; SW[14] ; HEX5[2]  ;
+; N/A   ; None              ; 16.772 ns       ; SW[15] ; HEX5[0]  ;
+; N/A   ; None              ; 16.710 ns       ; SW[15] ; HEX4[1]  ;
+; N/A   ; None              ; 16.494 ns       ; SW[14] ; HEX5[0]  ;
+; N/A   ; None              ; 16.466 ns       ; SW[15] ; HEX5[1]  ;
+; N/A   ; None              ; 16.205 ns       ; SW[14] ; HEX5[1]  ;
+; N/A   ; None              ; 15.912 ns       ; SW[17] ; HEX4[6]  ;
+; N/A   ; None              ; 15.898 ns       ; SW[17] ; HEX4[4]  ;
+; N/A   ; None              ; 15.884 ns       ; SW[17] ; HEX4[5]  ;
+; N/A   ; None              ; 15.581 ns       ; SW[17] ; HEX4[3]  ;
+; N/A   ; None              ; 15.529 ns       ; SW[9]  ; HEX1[1]  ;
+; N/A   ; None              ; 15.381 ns       ; SW[9]  ; HEX1[0]  ;
+; N/A   ; None              ; 15.363 ns       ; SW[17] ; HEX4[2]  ;
+; N/A   ; None              ; 15.345 ns       ; SW[9]  ; HEX1[6]  ;
+; N/A   ; None              ; 15.334 ns       ; SW[9]  ; HEX1[5]  ;
+; N/A   ; None              ; 15.105 ns       ; SW[9]  ; HEX1[4]  ;
+; N/A   ; None              ; 15.086 ns       ; SW[9]  ; HEX1[2]  ;
+; N/A   ; None              ; 15.017 ns       ; SW[9]  ; HEX1[3]  ;
+; N/A   ; None              ; 14.906 ns       ; SW[17] ; HEX4[0]  ;
+; N/A   ; None              ; 14.871 ns       ; SW[11] ; HEX1[1]  ;
+; N/A   ; None              ; 14.854 ns       ; SW[12] ; HEX1[1]  ;
+; N/A   ; None              ; 14.822 ns       ; SW[10] ; HEX1[1]  ;
+; N/A   ; None              ; 14.723 ns       ; SW[11] ; HEX1[0]  ;
+; N/A   ; None              ; 14.706 ns       ; SW[12] ; HEX1[0]  ;
+; N/A   ; None              ; 14.687 ns       ; SW[11] ; HEX1[6]  ;
+; N/A   ; None              ; 14.676 ns       ; SW[11] ; HEX1[5]  ;
+; N/A   ; None              ; 14.674 ns       ; SW[10] ; HEX1[0]  ;
+; N/A   ; None              ; 14.670 ns       ; SW[12] ; HEX1[6]  ;
+; N/A   ; None              ; 14.659 ns       ; SW[12] ; HEX1[5]  ;
+; N/A   ; None              ; 14.638 ns       ; SW[10] ; HEX1[6]  ;
+; N/A   ; None              ; 14.627 ns       ; SW[10] ; HEX1[5]  ;
+; N/A   ; None              ; 14.493 ns       ; SW[17] ; HEX4[1]  ;
+; N/A   ; None              ; 14.447 ns       ; SW[11] ; HEX1[4]  ;
+; N/A   ; None              ; 14.430 ns       ; SW[12] ; HEX1[4]  ;
+; N/A   ; None              ; 14.428 ns       ; SW[11] ; HEX1[2]  ;
+; N/A   ; None              ; 14.419 ns       ; SW[12] ; HEX0[6]  ;
+; N/A   ; None              ; 14.411 ns       ; SW[12] ; HEX1[2]  ;
+; N/A   ; None              ; 14.408 ns       ; SW[12] ; HEX0[5]  ;
+; N/A   ; None              ; 14.398 ns       ; SW[10] ; HEX1[4]  ;
+; N/A   ; None              ; 14.379 ns       ; SW[10] ; HEX1[2]  ;
+; N/A   ; None              ; 14.359 ns       ; SW[11] ; HEX1[3]  ;
+; N/A   ; None              ; 14.342 ns       ; SW[12] ; HEX1[3]  ;
+; N/A   ; None              ; 14.310 ns       ; SW[10] ; HEX1[3]  ;
+; N/A   ; None              ; 14.283 ns       ; SW[12] ; HEX0[4]  ;
+; N/A   ; None              ; 14.276 ns       ; SW[12] ; HEX0[3]  ;
+; N/A   ; None              ; 14.260 ns       ; SW[13] ; HEX5[6]  ;
+; N/A   ; None              ; 14.246 ns       ; SW[13] ; HEX5[3]  ;
+; N/A   ; None              ; 14.209 ns       ; SW[13] ; HEX5[4]  ;
+; N/A   ; None              ; 14.206 ns       ; SW[13] ; HEX4[6]  ;
+; N/A   ; None              ; 14.200 ns       ; SW[13] ; HEX5[5]  ;
+; N/A   ; None              ; 14.191 ns       ; SW[13] ; HEX4[4]  ;
+; N/A   ; None              ; 14.145 ns       ; SW[13] ; HEX4[5]  ;
+; N/A   ; None              ; 14.070 ns       ; SW[12] ; HEX0[0]  ;
+; N/A   ; None              ; 13.983 ns       ; SW[9]  ; HEX0[6]  ;
+; N/A   ; None              ; 13.972 ns       ; SW[9]  ; HEX0[5]  ;
+; N/A   ; None              ; 13.970 ns       ; SW[12] ; HEX0[2]  ;
+; N/A   ; None              ; 13.953 ns       ; SW[12] ; HEX0[1]  ;
+; N/A   ; None              ; 13.924 ns       ; SW[13] ; HEX5[2]  ;
+; N/A   ; None              ; 13.869 ns       ; SW[13] ; HEX4[3]  ;
+; N/A   ; None              ; 13.847 ns       ; SW[9]  ; HEX0[4]  ;
+; N/A   ; None              ; 13.840 ns       ; SW[9]  ; HEX0[3]  ;
+; N/A   ; None              ; 13.645 ns       ; SW[13] ; HEX4[2]  ;
+; N/A   ; None              ; 13.634 ns       ; SW[9]  ; HEX0[0]  ;
+; N/A   ; None              ; 13.555 ns       ; SW[10] ; HEX0[6]  ;
+; N/A   ; None              ; 13.544 ns       ; SW[10] ; HEX0[5]  ;
+; N/A   ; None              ; 13.534 ns       ; SW[9]  ; HEX0[2]  ;
+; N/A   ; None              ; 13.517 ns       ; SW[9]  ; HEX0[1]  ;
+; N/A   ; None              ; 13.514 ns       ; SW[13] ; HEX5[0]  ;
+; N/A   ; None              ; 13.482 ns       ; SW[10] ; HEX0[3]  ;
+; N/A   ; None              ; 13.460 ns       ; SW[10] ; HEX0[4]  ;
+; N/A   ; None              ; 13.425 ns       ; SW[11] ; HEX0[3]  ;
+; N/A   ; None              ; 13.403 ns       ; SW[11] ; HEX0[4]  ;
+; N/A   ; None              ; 13.385 ns       ; SW[11] ; HEX0[6]  ;
+; N/A   ; None              ; 13.378 ns       ; SW[11] ; HEX0[5]  ;
+; N/A   ; None              ; 13.249 ns       ; SW[10] ; HEX0[0]  ;
+; N/A   ; None              ; 13.241 ns       ; SW[13] ; HEX5[1]  ;
+; N/A   ; None              ; 13.216 ns       ; SW[13] ; HEX4[0]  ;
+; N/A   ; None              ; 13.192 ns       ; SW[11] ; HEX0[0]  ;
+; N/A   ; None              ; 13.175 ns       ; SW[10] ; HEX0[2]  ;
+; N/A   ; None              ; 13.153 ns       ; SW[10] ; HEX0[1]  ;
+; N/A   ; None              ; 13.118 ns       ; SW[11] ; HEX0[2]  ;
+; N/A   ; None              ; 13.096 ns       ; SW[11] ; HEX0[1]  ;
+; N/A   ; None              ; 12.808 ns       ; SW[13] ; HEX4[1]  ;
+; N/A   ; None              ; 11.418 ns       ; SW[8]  ; HEX1[1]  ;
+; N/A   ; None              ; 11.270 ns       ; SW[8]  ; HEX1[0]  ;
+; N/A   ; None              ; 11.234 ns       ; SW[8]  ; HEX1[6]  ;
+; N/A   ; None              ; 11.223 ns       ; SW[8]  ; HEX1[5]  ;
+; N/A   ; None              ; 10.994 ns       ; SW[8]  ; HEX1[4]  ;
+; N/A   ; None              ; 10.975 ns       ; SW[8]  ; HEX1[2]  ;
+; N/A   ; None              ; 10.906 ns       ; SW[8]  ; HEX1[3]  ;
+; N/A   ; None              ; 10.244 ns       ; KEY[0] ; LEDG[0]  ;
+; N/A   ; None              ; 10.153 ns       ; SW[8]  ; HEX0[6]  ;
+; N/A   ; None              ; 10.142 ns       ; SW[8]  ; HEX0[5]  ;
+; N/A   ; None              ; 10.034 ns       ; SW[8]  ; HEX0[3]  ;
+; N/A   ; None              ; 10.017 ns       ; SW[8]  ; HEX0[4]  ;
+; N/A   ; None              ; 9.860 ns        ; SW[14] ; LEDR[14] ;
+; N/A   ; None              ; 9.828 ns        ; SW[15] ; LEDR[15] ;
+; N/A   ; None              ; 9.808 ns        ; SW[17] ; LEDR[17] ;
+; N/A   ; None              ; 9.804 ns        ; SW[8]  ; HEX0[0]  ;
+; N/A   ; None              ; 9.781 ns        ; SW[16] ; LEDR[16] ;
+; N/A   ; None              ; 9.746 ns        ; SW[13] ; LEDR[13] ;
+; N/A   ; None              ; 9.727 ns        ; SW[8]  ; HEX0[2]  ;
+; N/A   ; None              ; 9.705 ns        ; SW[8]  ; HEX0[1]  ;
+; N/A   ; None              ; 6.804 ns        ; SW[9]  ; LEDR[9]  ;
+; N/A   ; None              ; 6.526 ns        ; SW[8]  ; LEDR[8]  ;
+; N/A   ; None              ; 6.276 ns        ; SW[7]  ; LEDR[7]  ;
+; N/A   ; None              ; 5.920 ns        ; SW[12] ; LEDR[12] ;
+; N/A   ; None              ; 5.702 ns        ; SW[10] ; LEDR[10] ;
+; N/A   ; None              ; 5.679 ns        ; SW[1]  ; LEDR[1]  ;
+; N/A   ; None              ; 5.671 ns        ; SW[11] ; LEDR[11] ;
+; N/A   ; None              ; 5.624 ns        ; SW[5]  ; LEDR[5]  ;
+; N/A   ; None              ; 5.611 ns        ; SW[0]  ; LEDR[0]  ;
+; N/A   ; None              ; 5.459 ns        ; SW[6]  ; LEDR[6]  ;
+; N/A   ; None              ; 5.425 ns        ; SW[3]  ; LEDR[3]  ;
+; N/A   ; None              ; 5.280 ns        ; SW[4]  ; LEDR[4]  ;
+; N/A   ; None              ; 5.204 ns        ; SW[2]  ; LEDR[2]  ;
++-------+-------------------+-----------------+--------+----------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; th                                                                                                                                                  ;
++-----------------------------------------+-----------------------------------------------------+-----------+-------+----------------------+----------+
+; Minimum Slack                           ; Required th                                         ; Actual th ; From  ; To                   ; To Clock ;
++-----------------------------------------+-----------------------------------------------------+-----------+-------+----------------------+----------+
+; N/A                                     ; None                                                ; 0.526 ns  ; SW[6] ; regfile:rf|rf[28][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.522 ns  ; SW[6] ; regfile:rf|rf[30][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.428 ns  ; SW[6] ; regfile:rf|rf[24][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.380 ns  ; SW[5] ; regfile:rf|rf[30][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.298 ns  ; SW[6] ; regfile:rf|rf[20][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.293 ns  ; SW[6] ; regfile:rf|rf[12][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.264 ns  ; SW[4] ; regfile:rf|rf[29][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.263 ns  ; SW[4] ; regfile:rf|rf[27][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.238 ns  ; SW[6] ; regfile:rf|rf[10][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.238 ns  ; SW[3] ; regfile:rf|rf[26][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.236 ns  ; SW[3] ; regfile:rf|rf[30][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.232 ns  ; SW[6] ; regfile:rf|rf[26][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.232 ns  ; SW[6] ; regfile:rf|rf[4][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.232 ns  ; SW[6] ; regfile:rf|rf[22][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.230 ns  ; SW[6] ; regfile:rf|rf[6][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.225 ns  ; SW[7] ; regfile:rf|rf[7][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.223 ns  ; SW[7] ; regfile:rf|rf[1][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.219 ns  ; SW[5] ; regfile:rf|rf[20][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.218 ns  ; SW[5] ; regfile:rf|rf[12][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.215 ns  ; SW[6] ; regfile:rf|rf[18][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.214 ns  ; SW[6] ; regfile:rf|rf[2][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.211 ns  ; SW[6] ; regfile:rf|rf[14][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.201 ns  ; SW[6] ; regfile:rf|rf[27][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.192 ns  ; SW[6] ; regfile:rf|rf[13][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.181 ns  ; SW[6] ; regfile:rf|rf[19][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.179 ns  ; SW[6] ; regfile:rf|rf[21][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.170 ns  ; SW[5] ; regfile:rf|rf[0][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.112 ns  ; SW[6] ; regfile:rf|rf[0][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.109 ns  ; SW[4] ; regfile:rf|rf[13][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.104 ns  ; SW[4] ; regfile:rf|rf[30][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.103 ns  ; SW[4] ; regfile:rf|rf[28][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.091 ns  ; SW[4] ; regfile:rf|rf[10][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.084 ns  ; SW[7] ; regfile:rf|rf[3][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.082 ns  ; SW[4] ; regfile:rf|rf[4][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.082 ns  ; SW[4] ; regfile:rf|rf[6][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.077 ns  ; SW[4] ; regfile:rf|rf[21][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.074 ns  ; SW[4] ; regfile:rf|rf[19][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.069 ns  ; SW[4] ; regfile:rf|rf[24][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.065 ns  ; SW[4] ; regfile:rf|rf[25][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.062 ns  ; SW[5] ; regfile:rf|rf[1][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.061 ns  ; SW[5] ; regfile:rf|rf[7][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.056 ns  ; SW[2] ; regfile:rf|rf[11][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.022 ns  ; SW[7] ; regfile:rf|rf[26][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.016 ns  ; SW[2] ; regfile:rf|rf[3][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.014 ns  ; SW[2] ; regfile:rf|rf[13][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.012 ns  ; SW[2] ; regfile:rf|rf[15][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.011 ns  ; SW[7] ; regfile:rf|rf[29][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.011 ns  ; SW[2] ; regfile:rf|rf[10][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.011 ns  ; SW[2] ; regfile:rf|rf[1][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.009 ns  ; SW[7] ; regfile:rf|rf[27][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.008 ns  ; SW[2] ; regfile:rf|rf[18][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.008 ns  ; SW[2] ; regfile:rf|rf[2][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.006 ns  ; SW[2] ; regfile:rf|rf[17][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; 0.004 ns  ; SW[2] ; regfile:rf|rf[27][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.006 ns ; SW[7] ; regfile:rf|rf[14][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.009 ns ; SW[7] ; regfile:rf|rf[22][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.011 ns ; SW[6] ; regfile:rf|rf[16][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.014 ns ; SW[6] ; regfile:rf|rf[8][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.016 ns ; SW[7] ; regfile:rf|rf[21][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.016 ns ; SW[7] ; regfile:rf|rf[19][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.016 ns ; SW[3] ; regfile:rf|rf[28][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.025 ns ; SW[0] ; regfile:rf|rf[4][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.028 ns ; SW[0] ; regfile:rf|rf[0][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.029 ns ; SW[3] ; regfile:rf|rf[20][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.032 ns ; SW[3] ; regfile:rf|rf[12][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.033 ns ; SW[4] ; regfile:rf|rf[26][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.061 ns ; SW[4] ; regfile:rf|rf[18][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.065 ns ; SW[4] ; regfile:rf|rf[2][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.072 ns ; SW[3] ; regfile:rf|rf[18][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.074 ns ; SW[3] ; regfile:rf|rf[10][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.080 ns ; SW[5] ; regfile:rf|rf[27][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.085 ns ; SW[5] ; regfile:rf|rf[17][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.088 ns ; SW[1] ; regfile:rf|rf[9][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.091 ns ; SW[1] ; regfile:rf|rf[30][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.097 ns ; SW[5] ; regfile:rf|rf[3][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.099 ns ; SW[7] ; regfile:rf|rf[6][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.112 ns ; SW[7] ; regfile:rf|rf[25][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.165 ns ; SW[4] ; regfile:rf|rf[3][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.165 ns ; SW[1] ; regfile:rf|rf[25][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.167 ns ; SW[1] ; regfile:rf|rf[23][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.167 ns ; SW[1] ; regfile:rf|rf[31][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.168 ns ; SW[7] ; regfile:rf|rf[15][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.168 ns ; SW[4] ; regfile:rf|rf[1][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.168 ns ; SW[1] ; regfile:rf|rf[29][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.172 ns ; SW[1] ; regfile:rf|rf[10][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.184 ns ; SW[4] ; regfile:rf|rf[0][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.193 ns ; SW[5] ; regfile:rf|rf[25][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.199 ns ; SW[5] ; regfile:rf|rf[4][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.199 ns ; SW[5] ; regfile:rf|rf[6][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.199 ns ; SW[2] ; regfile:rf|rf[5][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.199 ns ; SW[2] ; regfile:rf|rf[7][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.203 ns ; SW[2] ; regfile:rf|rf[9][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.213 ns ; SW[7] ; regfile:rf|rf[17][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.220 ns ; SW[7] ; regfile:rf|rf[8][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.225 ns ; SW[7] ; regfile:rf|rf[2][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.228 ns ; SW[7] ; regfile:rf|rf[18][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.228 ns ; SW[2] ; regfile:rf|rf[4][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.229 ns ; SW[2] ; regfile:rf|rf[0][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.230 ns ; SW[7] ; regfile:rf|rf[10][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.234 ns ; SW[7] ; regfile:rf|rf[12][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.235 ns ; SW[7] ; regfile:rf|rf[30][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.236 ns ; SW[2] ; regfile:rf|rf[31][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.237 ns ; SW[7] ; regfile:rf|rf[20][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.237 ns ; SW[7] ; regfile:rf|rf[28][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.237 ns ; SW[7] ; regfile:rf|rf[0][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.238 ns ; SW[7] ; regfile:rf|rf[4][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.239 ns ; SW[0] ; regfile:rf|rf[2][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.240 ns ; SW[2] ; regfile:rf|rf[23][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.243 ns ; SW[2] ; regfile:rf|rf[21][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.245 ns ; SW[4] ; regfile:rf|rf[16][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.245 ns ; SW[0] ; regfile:rf|rf[18][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.246 ns ; SW[2] ; regfile:rf|rf[19][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.246 ns ; SW[1] ; regfile:rf|rf[4][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.246 ns ; SW[1] ; regfile:rf|rf[6][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.248 ns ; SW[4] ; regfile:rf|rf[8][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.252 ns ; SW[1] ; regfile:rf|rf[28][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.260 ns ; SW[0] ; regfile:rf|rf[31][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.272 ns ; SW[4] ; regfile:rf|rf[9][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.276 ns ; SW[4] ; regfile:rf|rf[17][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.289 ns ; SW[2] ; regfile:rf|rf[25][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.290 ns ; SW[3] ; regfile:rf|rf[4][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.292 ns ; SW[2] ; regfile:rf|rf[29][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.293 ns ; SW[3] ; regfile:rf|rf[6][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.293 ns ; SW[2] ; regfile:rf|rf[14][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.294 ns ; SW[2] ; regfile:rf|rf[22][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.306 ns ; SW[3] ; regfile:rf|rf[24][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.310 ns ; SW[3] ; regfile:rf|rf[16][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.311 ns ; SW[3] ; regfile:rf|rf[2][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.313 ns ; SW[3] ; regfile:rf|rf[0][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.320 ns ; SW[3] ; regfile:rf|rf[15][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.325 ns ; SW[5] ; regfile:rf|rf[8][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.326 ns ; SW[6] ; regfile:rf|rf[15][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.329 ns ; SW[3] ; regfile:rf|rf[8][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.333 ns ; SW[2] ; regfile:rf|rf[26][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.333 ns ; SW[2] ; regfile:rf|rf[30][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.338 ns ; SW[3] ; regfile:rf|rf[22][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.340 ns ; SW[3] ; regfile:rf|rf[14][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.340 ns ; SW[3] ; regfile:rf|rf[1][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.341 ns ; SW[3] ; regfile:rf|rf[23][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.341 ns ; SW[3] ; regfile:rf|rf[31][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.343 ns ; SW[3] ; regfile:rf|rf[3][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.345 ns ; SW[5] ; regfile:rf|rf[5][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.347 ns ; SW[3] ; regfile:rf|rf[17][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.347 ns ; SW[3] ; regfile:rf|rf[27][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.348 ns ; SW[5] ; regfile:rf|rf[23][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.351 ns ; SW[5] ; regfile:rf|rf[31][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.355 ns ; SW[3] ; regfile:rf|rf[7][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.358 ns ; SW[3] ; regfile:rf|rf[5][3]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.359 ns ; SW[3] ; regfile:rf|rf[25][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.360 ns ; SW[3] ; regfile:rf|rf[29][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.370 ns ; SW[3] ; regfile:rf|rf[19][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.373 ns ; SW[2] ; regfile:rf|rf[6][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.401 ns ; SW[4] ; regfile:rf|rf[31][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.443 ns ; SW[0] ; regfile:rf|rf[26][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.443 ns ; SW[0] ; regfile:rf|rf[30][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.444 ns ; SW[1] ; regfile:rf|rf[17][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.447 ns ; SW[1] ; regfile:rf|rf[27][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.453 ns ; SW[0] ; regfile:rf|rf[8][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.454 ns ; SW[4] ; regfile:rf|rf[12][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.455 ns ; SW[4] ; regfile:rf|rf[20][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.456 ns ; SW[1] ; regfile:rf|rf[2][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.456 ns ; SW[1] ; regfile:rf|rf[0][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.460 ns ; SW[1] ; regfile:rf|rf[8][1]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.460 ns ; SW[0] ; regfile:rf|rf[20][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.461 ns ; SW[0] ; regfile:rf|rf[12][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.465 ns ; SW[7] ; regfile:rf|rf[9][7]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.466 ns ; SW[1] ; regfile:rf|rf[26][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.467 ns ; SW[4] ; regfile:rf|rf[11][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.467 ns ; SW[1] ; regfile:rf|rf[24][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.468 ns ; SW[1] ; regfile:rf|rf[16][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.469 ns ; SW[1] ; regfile:rf|rf[18][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.484 ns ; SW[7] ; regfile:rf|rf[31][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.485 ns ; SW[7] ; regfile:rf|rf[23][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.486 ns ; SW[2] ; regfile:rf|rf[8][2]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.486 ns ; SW[0] ; regfile:rf|rf[28][0] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.493 ns ; SW[0] ; regfile:rf|rf[9][0]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.494 ns ; SW[4] ; regfile:rf|rf[7][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.495 ns ; SW[4] ; regfile:rf|rf[5][4]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.499 ns ; SW[4] ; regfile:rf|rf[15][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.502 ns ; SW[2] ; regfile:rf|rf[16][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.520 ns ; SW[1] ; regfile:rf|rf[22][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.528 ns ; SW[1] ; regfile:rf|rf[14][1] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.538 ns ; SW[6] ; regfile:rf|rf[17][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.538 ns ; SW[4] ; regfile:rf|rf[23][4] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.544 ns ; SW[3] ; regfile:rf|rf[21][3] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.549 ns ; SW[2] ; regfile:rf|rf[28][2] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.555 ns ; SW[6] ; regfile:rf|rf[11][6] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.556 ns ; SW[7] ; regfile:rf|rf[16][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.559 ns ; SW[7] ; regfile:rf|rf[24][7] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.562 ns ; SW[6] ; regfile:rf|rf[9][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.567 ns ; SW[6] ; regfile:rf|rf[3][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.569 ns ; SW[6] ; regfile:rf|rf[1][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.573 ns ; SW[5] ; regfile:rf|rf[2][5]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.578 ns ; SW[5] ; regfile:rf|rf[18][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.578 ns ; SW[5] ; regfile:rf|rf[10][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.579 ns ; SW[5] ; regfile:rf|rf[15][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.582 ns ; SW[6] ; regfile:rf|rf[5][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.582 ns ; SW[6] ; regfile:rf|rf[7][6]  ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.583 ns ; SW[5] ; regfile:rf|rf[21][5] ; CLOCK_50 ;
+; N/A                                     ; None                                                ; -0.584 ns ; SW[5] ; regfile:rf|rf[19][5] ; CLOCK_50 ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;           ;       ;                      ;          ;
++-----------------------------------------+-----------------------------------------------------+-----------+-------+----------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 9.0 Build 132 02/25/2009 SJ Full Version
+    Info: Processing started: Sat Dec 12 16:38:32 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off lab4 -c lab4 --timing_analysis_only
+Info: Parallel compilation is enabled and will use 4 of the 14 processors detected
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "CLOCK_50" is an undefined clock
+Info: Clock "CLOCK_50" has Internal fmax of 266.52 MHz between source register "key_pulse:kp|s3" and destination register "regfile:rf|rf[19][3]" (period= 3.752 ns)
+    Info: + Longest register to register delay is 3.545 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X29_Y14_N19; Fanout = 32; REG Node = 'key_pulse:kp|s3'
+        Info: 2: + IC(0.924 ns) + CELL(0.275 ns) = 1.199 ns; Loc. = LCCOMB_X29_Y14_N10; Fanout = 8; COMB Node = 'regfile:rf|Decoder0~33'
+        Info: 3: + IC(1.686 ns) + CELL(0.660 ns) = 3.545 ns; Loc. = LCFF_X31_Y16_N17; Fanout = 2; REG Node = 'regfile:rf|rf[19][3]'
+        Info: Total cell delay = 0.935 ns ( 26.38 % )
+        Info: Total interconnect delay = 2.610 ns ( 73.62 % )
+    Info: - Smallest clock skew is 0.007 ns
+        Info: + Shortest clock path from clock "CLOCK_50" to destination register is 2.694 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.999 ns) = 0.999 ns; Loc. = PIN_N2; Fanout = 1; CLK Node = 'CLOCK_50'
+            Info: 2: + IC(0.118 ns) + CELL(0.000 ns) = 1.117 ns; Loc. = CLKCTRL_G2; Fanout = 259; COMB Node = 'CLOCK_50~clkctrl'
+            Info: 3: + IC(1.040 ns) + CELL(0.537 ns) = 2.694 ns; Loc. = LCFF_X31_Y16_N17; Fanout = 2; REG Node = 'regfile:rf|rf[19][3]'
+            Info: Total cell delay = 1.536 ns ( 57.02 % )
+            Info: Total interconnect delay = 1.158 ns ( 42.98 % )
+        Info: - Longest clock path from clock "CLOCK_50" to source register is 2.687 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.999 ns) = 0.999 ns; Loc. = PIN_N2; Fanout = 1; CLK Node = 'CLOCK_50'
+            Info: 2: + IC(0.118 ns) + CELL(0.000 ns) = 1.117 ns; Loc. = CLKCTRL_G2; Fanout = 259; COMB Node = 'CLOCK_50~clkctrl'
+            Info: 3: + IC(1.033 ns) + CELL(0.537 ns) = 2.687 ns; Loc. = LCFF_X29_Y14_N19; Fanout = 32; REG Node = 'key_pulse:kp|s3'
+            Info: Total cell delay = 1.536 ns ( 57.16 % )
+            Info: Total interconnect delay = 1.151 ns ( 42.84 % )
+    Info: + Micro clock to output delay of source is 0.250 ns
+    Info: + Micro setup delay of destination is -0.036 ns
+Info: tsu for register "regfile:rf|rf[4][0]" (data pin = "SW[16]", clock pin = "CLOCK_50") is 8.227 ns
+    Info: + Longest pin to register delay is 10.953 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.852 ns) = 0.852 ns; Loc. = PIN_V1; Fanout = 76; PIN Node = 'SW[16]'
+        Info: 2: + IC(6.323 ns) + CELL(0.398 ns) = 7.573 ns; Loc. = LCCOMB_X28_Y14_N18; Fanout = 2; COMB Node = 'regfile:rf|Decoder0~6'
+        Info: 3: + IC(1.493 ns) + CELL(0.275 ns) = 9.341 ns; Loc. = LCCOMB_X30_Y14_N12; Fanout = 8; COMB Node = 'regfile:rf|Decoder0~10'
+        Info: 4: + IC(0.952 ns) + CELL(0.660 ns) = 10.953 ns; Loc. = LCFF_X27_Y15_N1; Fanout = 2; REG Node = 'regfile:rf|rf[4][0]'
+        Info: Total cell delay = 2.185 ns ( 19.95 % )
+        Info: Total interconnect delay = 8.768 ns ( 80.05 % )
+    Info: + Micro setup delay of destination is -0.036 ns
+    Info: - Shortest clock path from clock "CLOCK_50" to destination register is 2.690 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.999 ns) = 0.999 ns; Loc. = PIN_N2; Fanout = 1; CLK Node = 'CLOCK_50'
+        Info: 2: + IC(0.118 ns) + CELL(0.000 ns) = 1.117 ns; Loc. = CLKCTRL_G2; Fanout = 259; COMB Node = 'CLOCK_50~clkctrl'
+        Info: 3: + IC(1.036 ns) + CELL(0.537 ns) = 2.690 ns; Loc. = LCFF_X27_Y15_N1; Fanout = 2; REG Node = 'regfile:rf|rf[4][0]'
+        Info: Total cell delay = 1.536 ns ( 57.10 % )
+        Info: Total interconnect delay = 1.154 ns ( 42.90 % )
+Info: tco from clock "CLOCK_50" to destination pin "HEX1[1]" through register "regfile:rf|rf[1][7]" is 15.714 ns
+    Info: + Longest clock path from clock "CLOCK_50" to source register is 2.696 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.999 ns) = 0.999 ns; Loc. = PIN_N2; Fanout = 1; CLK Node = 'CLOCK_50'
+        Info: 2: + IC(0.118 ns) + CELL(0.000 ns) = 1.117 ns; Loc. = CLKCTRL_G2; Fanout = 259; COMB Node = 'CLOCK_50~clkctrl'
+        Info: 3: + IC(1.042 ns) + CELL(0.537 ns) = 2.696 ns; Loc. = LCFF_X30_Y17_N21; Fanout = 2; REG Node = 'regfile:rf|rf[1][7]'
+        Info: Total cell delay = 1.536 ns ( 56.97 % )
+        Info: Total interconnect delay = 1.160 ns ( 43.03 % )
+    Info: + Micro clock to output delay of source is 0.250 ns
+    Info: + Longest register to pin delay is 12.768 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X30_Y17_N21; Fanout = 2; REG Node = 'regfile:rf|rf[1][7]'
+        Info: 2: + IC(0.747 ns) + CELL(0.438 ns) = 1.185 ns; Loc. = LCCOMB_X28_Y17_N18; Fanout = 1; COMB Node = 'regfile:rf|rd2[7]~194'
+        Info: 3: + IC(0.448 ns) + CELL(0.150 ns) = 1.783 ns; Loc. = LCCOMB_X29_Y17_N26; Fanout = 1; COMB Node = 'regfile:rf|rd2[7]~195'
+        Info: 4: + IC(1.487 ns) + CELL(0.420 ns) = 3.690 ns; Loc. = LCCOMB_X31_Y16_N24; Fanout = 1; COMB Node = 'regfile:rf|rd2[7]~196'
+        Info: 5: + IC(0.447 ns) + CELL(0.420 ns) = 4.557 ns; Loc. = LCCOMB_X32_Y16_N6; Fanout = 1; COMB Node = 'regfile:rf|rd2[7]~199'
+        Info: 6: + IC(0.887 ns) + CELL(0.150 ns) = 5.594 ns; Loc. = LCCOMB_X32_Y14_N30; Fanout = 7; COMB Node = 'regfile:rf|rd2[7]~200'
+        Info: 7: + IC(3.233 ns) + CELL(0.420 ns) = 9.247 ns; Loc. = LCCOMB_X64_Y4_N26; Fanout = 1; COMB Node = 'hex7seg:h1|WideOr5~0'
+        Info: 8: + IC(0.732 ns) + CELL(2.789 ns) = 12.768 ns; Loc. = PIN_V21; Fanout = 0; PIN Node = 'HEX1[1]'
+        Info: Total cell delay = 4.787 ns ( 37.49 % )
+        Info: Total interconnect delay = 7.981 ns ( 62.51 % )
+Info: Longest tpd from source pin "SW[16]" to destination pin "HEX4[6]" is 19.392 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.852 ns) = 0.852 ns; Loc. = PIN_V1; Fanout = 76; PIN Node = 'SW[16]'
+    Info: 2: + IC(6.539 ns) + CELL(0.393 ns) = 7.784 ns; Loc. = LCCOMB_X28_Y17_N26; Fanout = 1; COMB Node = 'regfile:rf|rd1[2]~87'
+    Info: 3: + IC(1.541 ns) + CELL(0.438 ns) = 9.763 ns; Loc. = LCCOMB_X27_Y17_N0; Fanout = 1; COMB Node = 'regfile:rf|rd1[2]~88'
+    Info: 4: + IC(0.668 ns) + CELL(0.420 ns) = 10.851 ns; Loc. = LCCOMB_X28_Y18_N10; Fanout = 1; COMB Node = 'regfile:rf|rd1[2]~91'
+    Info: 5: + IC(1.585 ns) + CELL(0.150 ns) = 12.586 ns; Loc. = LCCOMB_X31_Y13_N4; Fanout = 1; COMB Node = 'regfile:rf|rd1[2]~94'
+    Info: 6: + IC(0.678 ns) + CELL(0.275 ns) = 13.539 ns; Loc. = LCCOMB_X27_Y13_N30; Fanout = 7; COMB Node = 'regfile:rf|rd1[2]~95'
+    Info: 7: + IC(1.888 ns) + CELL(0.150 ns) = 15.577 ns; Loc. = LCCOMB_X6_Y13_N6; Fanout = 1; COMB Node = 'hex7seg:h4|WideOr0~0'
+    Info: 8: + IC(1.173 ns) + CELL(2.642 ns) = 19.392 ns; Loc. = PIN_T3; Fanout = 0; PIN Node = 'HEX4[6]'
+    Info: Total cell delay = 5.320 ns ( 27.43 % )
+    Info: Total interconnect delay = 14.072 ns ( 72.57 % )
+Info: th for register "regfile:rf|rf[28][6]" (data pin = "SW[6]", clock pin = "CLOCK_50") is 0.526 ns
+    Info: + Longest clock path from clock "CLOCK_50" to destination register is 2.682 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.999 ns) = 0.999 ns; Loc. = PIN_N2; Fanout = 1; CLK Node = 'CLOCK_50'
+        Info: 2: + IC(0.118 ns) + CELL(0.000 ns) = 1.117 ns; Loc. = CLKCTRL_G2; Fanout = 259; COMB Node = 'CLOCK_50~clkctrl'
+        Info: 3: + IC(1.028 ns) + CELL(0.537 ns) = 2.682 ns; Loc. = LCFF_X30_Y13_N23; Fanout = 2; REG Node = 'regfile:rf|rf[28][6]'
+        Info: Total cell delay = 1.536 ns ( 57.27 % )
+        Info: Total interconnect delay = 1.146 ns ( 42.73 % )
+    Info: + Micro hold delay of destination is 0.266 ns
+    Info: - Shortest pin to register delay is 2.422 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.989 ns) = 0.989 ns; Loc. = PIN_AC13; Fanout = 33; PIN Node = 'SW[6]'
+        Info: 2: + IC(1.067 ns) + CELL(0.366 ns) = 2.422 ns; Loc. = LCFF_X30_Y13_N23; Fanout = 2; REG Node = 'regfile:rf|rf[28][6]'
+        Info: Total cell delay = 1.355 ns ( 55.95 % )
+        Info: Total interconnect delay = 1.067 ns ( 44.05 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 195 megabytes
+    Info: Processing ended: Sat Dec 12 16:38:32 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

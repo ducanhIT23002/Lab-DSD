@@ -1,0 +1,554 @@
+$date
+	Mon Nov 16 06:13:39 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_rtype_dp $end
+$var wire 1 ! zero $end
+$var wire 32 " srcb [31:0] $end
+$var wire 32 # srca [31:0] $end
+$var wire 32 $ rdval [31:0] $end
+$var wire 32 % aluout [31:0] $end
+$var parameter 3 & ADD $end
+$var parameter 3 ' AND $end
+$var parameter 3 ( OR $end
+$var parameter 3 ) SLT $end
+$var parameter 3 * SUB $end
+$var reg 3 + alucontrol [2:0] $end
+$var reg 1 , clk $end
+$var reg 32 - imm [31:0] $end
+$var reg 1 . load $end
+$var reg 5 / rd [4:0] $end
+$var reg 5 0 rs [4:0] $end
+$var reg 5 1 rt [4:0] $end
+$var reg 1 2 we $end
+$var integer 32 3 errors [31:0] $end
+$scope module dut $end
+$var wire 3 4 alucontrol [2:0] $end
+$var wire 1 , clk $end
+$var wire 32 5 imm [31:0] $end
+$var wire 1 . load $end
+$var wire 5 6 rd [4:0] $end
+$var wire 5 7 rs [4:0] $end
+$var wire 5 8 rt [4:0] $end
+$var wire 1 2 we $end
+$var wire 1 ! zero $end
+$var wire 32 9 wd [31:0] $end
+$var wire 32 : srcb [31:0] $end
+$var wire 32 ; srca [31:0] $end
+$var wire 32 < rdval [31:0] $end
+$var wire 32 = aluout [31:0] $end
+$scope module alu $end
+$var wire 3 > alucontrol [2:0] $end
+$var wire 1 ? ovf $end
+$var wire 1 ! zero $end
+$var wire 32 @ sum [31:0] $end
+$var wire 32 A bb [31:0] $end
+$var wire 32 B b [31:0] $end
+$var wire 32 C a [31:0] $end
+$var reg 32 D result [31:0] $end
+$upscope $end
+$scope module rf $end
+$var wire 1 , clk $end
+$var wire 5 E ra1 [4:0] $end
+$var wire 5 F ra2 [4:0] $end
+$var wire 5 G ra3 [4:0] $end
+$var wire 5 H wa3 [4:0] $end
+$var wire 1 2 we3 $end
+$var wire 32 I wd3 [31:0] $end
+$var wire 32 J rd3 [31:0] $end
+$var wire 32 K rd2 [31:0] $end
+$var wire 32 L rd1 [31:0] $end
+$upscope $end
+$scope module wdmux $end
+$var wire 32 M d0 [31:0] $end
+$var wire 32 N d1 [31:0] $end
+$var wire 1 . s $end
+$var wire 32 O y [31:0] $end
+$var parameter 32 P WIDTH $end
+$upscope $end
+$upscope $end
+$scope task ex $end
+$var reg 5 Q d [4:0] $end
+$var reg 32 R e [31:0] $end
+$var reg 3 S op [2:0] $end
+$var reg 5 T s [4:0] $end
+$var reg 5 U t [4:0] $end
+$upscope $end
+$scope task ld $end
+$var reg 5 V r [4:0] $end
+$var reg 32 W v [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 P
+b110 *
+b111 )
+b1 (
+b0 '
+b10 &
+$end
+#0
+$dumpvars
+b100000 W
+b1000 V
+bx U
+bx T
+bx S
+bx R
+bx Q
+b0 O
+b0 N
+b0 M
+b0 L
+b0 K
+b0 J
+b0 I
+b0 H
+b0 G
+b0 F
+b0 E
+b0 D
+b0 C
+b0 B
+b0 A
+b0 @
+0?
+b0 >
+b0 =
+b0 <
+b0 ;
+b0 :
+b0 9
+b0 8
+b0 7
+b0 6
+b0 5
+b0 4
+b0 3
+02
+b0 1
+b0 0
+b0 /
+0.
+b0 -
+0,
+b0 +
+b0 %
+b0 $
+b0 #
+b0 "
+1!
+$end
+#5000
+1,
+#10000
+b100000 9
+b100000 I
+b100000 O
+bx $
+bx <
+bx J
+12
+1.
+b100000 -
+b100000 5
+b100000 N
+b1000 /
+b1000 6
+b1000 G
+b1000 H
+0,
+#15000
+b100000 $
+b100000 <
+b100000 J
+1,
+#20000
+b0 9
+b0 I
+b0 O
+b110111 W
+b1001 V
+0.
+02
+0,
+#25000
+1,
+#30000
+b110111 9
+b110111 I
+b110111 O
+bx $
+bx <
+bx J
+12
+1.
+b110111 -
+b110111 5
+b110111 N
+b1001 /
+b1001 6
+b1001 G
+b1001 H
+0,
+#35000
+b110111 $
+b110111 <
+b110111 J
+1,
+#40000
+b0 9
+b0 I
+b0 O
+b100000 R
+b1001 U
+b1000 T
+b10000 Q
+b0 S
+0.
+02
+0,
+#45000
+1,
+#50000
+b100000 9
+b100000 I
+b100000 O
+0!
+b100000 %
+b100000 =
+b100000 D
+b100000 M
+b110111 A
+b110111 "
+b110111 :
+b110111 B
+b110111 K
+b1010111 @
+b100000 #
+b100000 ;
+b100000 C
+b100000 L
+bx $
+bx <
+bx J
+b1001 1
+b1001 8
+b1001 F
+b1000 0
+b1000 7
+b1000 E
+b10000 /
+b10000 6
+b10000 G
+b10000 H
+0,
+#51000
+12
+#55000
+b100000 $
+b100000 <
+b100000 J
+1,
+#60000
+02
+0,
+#61000
+b110111 R
+b1 S
+#65000
+1,
+#70000
+b110111 9
+b110111 I
+b110111 O
+b110111 %
+b110111 =
+b110111 D
+b110111 M
+b1 +
+b1 4
+b1 >
+0,
+#71000
+12
+#75000
+b110111 $
+b110111 <
+b110111 J
+1,
+#80000
+02
+0,
+#81000
+b1010111 R
+b10001 Q
+b10 S
+#85000
+1,
+#90000
+b1010111 9
+b1010111 I
+b1010111 O
+bx $
+bx <
+bx J
+b1010111 %
+b1010111 =
+b1010111 D
+b1010111 M
+b10001 /
+b10001 6
+b10001 G
+b10001 H
+b10 +
+b10 4
+b10 >
+0,
+#91000
+12
+#95000
+b1010111 $
+b1010111 <
+b1010111 J
+1,
+#100000
+02
+0,
+#101000
+b11111111111111111111111111101001 R
+b10010 Q
+b110 S
+#105000
+1,
+#110000
+b11111111111111111111111111101001 9
+b11111111111111111111111111101001 I
+b11111111111111111111111111101001 O
+b11111111111111111111111111001000 A
+bx $
+bx <
+bx J
+b11111111111111111111111111101001 %
+b11111111111111111111111111101001 =
+b11111111111111111111111111101001 D
+b11111111111111111111111111101001 M
+b11111111111111111111111111101001 @
+b10010 /
+b10010 6
+b10010 G
+b10010 H
+b110 +
+b110 4
+b110 >
+0,
+#111000
+12
+#115000
+b11111111111111111111111111101001 $
+b11111111111111111111111111101001 <
+b11111111111111111111111111101001 J
+1,
+#120000
+02
+0,
+#121000
+b1 R
+b10001 U
+b10010 T
+b10100 Q
+b111 S
+#125000
+1,
+#130000
+b11111111111111111111111110101000 A
+b1 9
+b1 I
+b1 O
+b1010111 "
+b1010111 :
+b1010111 B
+b1010111 K
+b11111111111111111111111110010010 @
+b11111111111111111111111111101001 #
+b11111111111111111111111111101001 ;
+b11111111111111111111111111101001 C
+b11111111111111111111111111101001 L
+bx $
+bx <
+bx J
+b1 %
+b1 =
+b1 D
+b1 M
+b10001 1
+b10001 8
+b10001 F
+b10010 0
+b10010 7
+b10010 E
+b10100 /
+b10100 6
+b10100 G
+b10100 H
+b111 +
+b111 4
+b111 >
+0,
+#131000
+12
+#135000
+b1 $
+b1 <
+b1 J
+1,
+#140000
+02
+0,
+#141000
+b0 R
+b10010 U
+b10001 T
+#145000
+1,
+#150000
+b10110 A
+b0 9
+b0 I
+b0 O
+1!
+b0 %
+b0 =
+b0 D
+b0 M
+b11111111111111111111111111101001 "
+b11111111111111111111111111101001 :
+b11111111111111111111111111101001 B
+b11111111111111111111111111101001 K
+b1101110 @
+b1010111 #
+b1010111 ;
+b1010111 C
+b1010111 L
+b10010 1
+b10010 8
+b10010 F
+b10001 0
+b10001 7
+b10001 E
+0,
+#151000
+12
+#155000
+b0 $
+b0 <
+b0 J
+1,
+#160000
+02
+0,
+#161000
+b10000 U
+b10000 T
+b10101 Q
+b110 S
+#165000
+1,
+#170000
+b11111111111111111111111111001000 A
+b0 9
+b0 I
+b0 O
+b110111 "
+b110111 :
+b110111 B
+b110111 K
+b0 @
+b110111 #
+b110111 ;
+b110111 C
+b110111 L
+bx $
+bx <
+bx J
+1!
+b0 %
+b0 =
+b0 D
+b0 M
+b10000 1
+b10000 8
+b10000 F
+b10000 0
+b10000 7
+b10000 E
+b10101 /
+b10101 6
+b10101 G
+b10101 H
+b110 +
+b110 4
+b110 >
+0,
+#171000
+12
+#175000
+b0 $
+b0 <
+b0 J
+1,
+#180000
+02
+0,
+#181000
+b1010111 R
+b1001 U
+b1000 T
+b0 Q
+b10 S
+#185000
+1,
+#190000
+b1010111 9
+b1010111 I
+b1010111 O
+b110111 A
+b100000 #
+b100000 ;
+b100000 C
+b100000 L
+0!
+b1010111 %
+b1010111 =
+b1010111 D
+b1010111 M
+b1010111 @
+b1001 1
+b1001 8
+b1001 F
+b1000 0
+b1000 7
+b1000 E
+b0 /
+b0 6
+b0 G
+b0 H
+b10 +
+b10 4
+b10 >
+0,
+#191000
+12
+#195000
+1,
+#200000
+02
+0,
+#201000
